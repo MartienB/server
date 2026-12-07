@@ -726,7 +726,8 @@ final readonly class SharingBackend implements ISharingBackend {
 				->orderBy('s.id', 'ASC');
 
 			if ($filterShareIDs !== null) {
-				$qb->andWhere($qb->expr()->in('s.id', $qb->createNamedParameter($filterShareIDs, IQueryBuilder::PARAM_STR_ARRAY)));
+				$ins = array_map(fn (array $chunk) => $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_STR_ARRAY), array_chunk($filterShareIDs, 1000));
+				$qb->andWhere($qb->expr()->orX(...$ins));
 			}
 
 			if ($filterSourceType !== null && $filterSourceTypeClass !== null) {
