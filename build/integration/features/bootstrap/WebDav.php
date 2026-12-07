@@ -706,6 +706,11 @@ trait WebDav {
 		}
 	}
 
+	#[When('User :user uploads file :source from their data directory to :destination')]
+	public function userUploadsAFileFromTheirDataDirectoryTo(string $user, string $source, string $destination): void {
+		$this->userUploadsAFileTo($user, $this->getDataDirectory() . "/$user/files" . $source, $destination);
+	}
+
 	/**
 	 * @param string $user
 	 * @param string $bytes

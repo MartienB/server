@@ -233,7 +233,7 @@ Feature: federated
 		Given Using server "REMOTE"
 		And As an "user1"
 		And User "user1" modifies text of "/textfile0.txt" with text "BLABLABLA"
-		When User "user1" uploads file "../../data/user1/files/textfile0.txt" to "/textfile0 (2).txt"
+		When User "user1" uploads file "/textfile0.txt" from their data directory to "/textfile0 (2).txt"
 		And Downloading file "/textfile0 (2).txt" with range "bytes=0-8"
 		Then Downloaded content should be "BLABLABLA"
 
@@ -248,7 +248,7 @@ Feature: federated
 		Given Using server "REMOTE"
 		And As an "user1"
 		And User "user1" modifies text of "/textfile0.txt" with text "BLABLABLA"
-		When User "user1" uploads file "../../data/user1/files/textfile0.txt" to "/PARENT (2)/textfile0.txt"
+		When User "user1" uploads file "/textfile0.txt" from their data directory to "/PARENT (2)/textfile0.txt"
 		And Downloading file "/PARENT (2)/textfile0.txt" with range "bytes=0-8"
 		Then Downloaded content should be "BLABLABLA"
 
@@ -488,6 +488,7 @@ Feature: federated
 		When User "user0" from server "LOCAL" shares "/textfile0.txt" with user "userfed2" from server "REMOTE"
 		Then the OCS status code should be "100"
 		And the HTTP status code should be "200"
+		Given Using server "LOCAL"
 		And sending "GET" to "/apps/files_sharing/api/v1/shares?shared_with_me=false"
 		And the list of returned shares has 1 shares
 		Given Using server "REMOTE"
@@ -544,6 +545,7 @@ Feature: federated
 		When User "user0" from server "LOCAL" shares "/textfile0.txt" with user "userfed1" from server "REMOTE"
 		Then the OCS status code should be "100"
 		And the HTTP status code should be "200"
+		Given Using server "LOCAL"
 		And sending "GET" to "/apps/files_sharing/api/v1/shares?shared_with_me=false"
 		And the list of returned shares has 1 shares
 		Given Using server "REMOTE"
